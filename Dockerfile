@@ -19,6 +19,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py .
 COPY embedding.py .
 COPY vector_search.py .
+COPY index.html .
 # COPY .env .
 
 # Hugging Face Spacesのデフォルトポート7860を公開

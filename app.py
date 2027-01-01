@@ -1,7 +1,8 @@
 import os
+from pathlib import Path
 from typing import List, Dict, Any
 from fastapi import FastAPI, Form, File, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 from dotenv import load_dotenv
 from vector_search import vector_search
@@ -17,7 +18,9 @@ app = FastAPI()
 embedding = Embedding()
 
 # 環境変数から画像サーバーのURLを取得
-IMAGE_SERVER = os.environ.get("IMAGE_SERVER", "https://default-image-server.com/")
+IMAGE_SERVER = os.environ.get("IMAGE_SERVER", "https://default-image-server.com/").strip()
+
+INDEX_HTML = Path(__file__).parent / "index.html"
 
 
 class SearchWebcamRequest(BaseModel):
@@ -28,6 +31,12 @@ class SearchWebcamRequest(BaseModel):
 class SearchWebcamByUrlRequest(BaseModel):
     imageUrl: str
     count: int
+
+
+@app.get("/", include_in_schema=False)
+async def index():
+    """検索ページを表示する"""
+    return FileResponse(INDEX_HTML)
 
 
 @app.post("/api/searchWebcamFromAtlas")
